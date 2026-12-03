@@ -1,7 +1,4 @@
 dist
 node_modules
-playwright-report
 src-tauri/gen
 src-tauri/target
-.claude/worktrees
-project-notes

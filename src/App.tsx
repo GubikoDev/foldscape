@@ -21,7 +21,6 @@ import {
   formatMeasure,
   layoutGraph,
 } from './features/explorer/ui/presentation';
-import { InternalApp } from './InternalApp';
 
 function Icon({
   name,
@@ -49,14 +48,7 @@ function dateLabel(entry: Entry) {
       })
     : '—';
 }
-export function App({ client }: { client?: SessionClient }) {
-  return import.meta.env.VITE_INTERNAL_BENCHMARK === '1' ? (
-    <InternalApp client={client} />
-  ) : (
-    <ExplorerApp client={client} />
-  );
-}
-function ExplorerApp({ client: provided }: { client?: SessionClient }) {
+export function App({ client: provided }: { client?: SessionClient }) {
   const [client] = useState(
     () => provided ?? new SessionClient(createAdapter()),
   );

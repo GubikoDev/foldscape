@@ -6,14 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: [
-      '.claude/worktrees/**',
-      'project-notes/**',
-      'dist',
-      'playwright-report',
-      'src-tauri/gen',
-      'src-tauri/target',
-    ],
+    ignores: ['dist', 'src-tauri/gen', 'src-tauri/target'],
   },
   {
     files: ['**/*.{ts,tsx}'],
@@ -36,7 +29,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.{js,ts}', 'vite.config.ts', 'e2e/**/*.ts'],
+    files: ['*.config.{js,ts}', 'vite.config.ts'],
     languageOptions: { globals: globals.node },
   },
 );

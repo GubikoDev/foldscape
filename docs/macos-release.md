@@ -19,9 +19,11 @@ CI=true APPLE_SIGNING_IDENTITY=- npm run bundle:mac
 
 ## GitHub에 설치판을 올릴 때
 
-1. 배포할 커밋의 버전이 `package.json`, Cargo 패키지, Tauri 설정에서 같은지 확인한다. 빌드 Mac 키체인에서 유효한 **Developer ID Application** 인증서와 개인 키를 선택한다.
-2. `APPLE_SIGNING_IDENTITY`를 해당 인증서 이름으로 설정하고 Tauri 공증용 인증 정보를 빌드 환경에 준비한다. `npm run bundle:mac`을 실행하고 앱 서명·공증 성공을 확인한다. 인증 정보 설정과 인증서 종류는 [Tauri macOS 서명 문서](https://v2.tauri.app/distribute/sign/macos/)를 따른다.
-3. 아래 명령으로 최종 DMG를 서명하고 공증한다. `NOTARY_PROFILE`에는 이 Mac에 준비한 notarytool 키체인 프로필 이름을 지정한다. 제출 결과가 `Accepted`일 때 티켓을 첨부한다.
+현재 배포판은 ad hoc 서명만 하고 Apple 공증은 받지 않습니다. 이유와 사용자 안내는 README의 "처음 실행할 때 경고가 나오는 이유"에 있습니다.
+
+1. 배포할 커밋에서 `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`의 버전이 같은지 확인합니다.
+2. 위 로컬 설치판 점검 명령으로 `.app`과 `.dmg`를 만듭니다.
+3. 무결성을 확인하고 체크섬을 기록합니다.
 
 ```bash
 APP="src-tauri/target/release/bundle/macos/Directory UI Viewer.app"
@@ -29,18 +31,11 @@ VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.pli
 DMG="src-tauri/target/release/bundle/dmg/Directory UI Viewer_${VERSION}_aarch64.dmg"
 
 codesign --verify --deep --strict --verbose=2 "$APP"
-spctl --assess --type execute --verbose=2 "$APP"
-xcrun stapler validate "$APP"
-codesign --force --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$DMG"
-xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
-```
-
-```bash
-xcrun stapler staple "$DMG"
-xcrun stapler validate "$DMG"
 hdiutil verify "$DMG"
 shasum -a 256 "$DMG"
 ```
 
-4. 다른 Apple Silicon Mac에서 내려받은 DMG를 열고 앱을 응용 프로그램으로 복사한다. 기본 보안 설정에서 실행한 뒤 테스트 폴더 선택·취소, 보기 전환, 파일 보기, 새로고침을 확인한다.
-5. 검증한 커밋으로 GitHub Pre-release를 만들고 최종 DMG, SHA-256, 설치 방법과 검증한 OS 버전을 올린다. README의 설치 상태와 링크를 같은 시점에 갱신한다.
+4. 가능하면 다른 Apple Silicon Mac에서 DMG를 내려받아 README 안내대로 처음 실행해 보고, 폴더 선택·취소, 보기 전환, 파일 보기, 다시 읽기를 확인합니다.
+5. `v${VERSION}` 태그로 GitHub Release를 만들고 DMG, SHA-256, 확인한 macOS 버전을 올립니다.
+
+나중에 Developer ID로 서명·공증하려면 `APPLE_SIGNING_IDENTITY`와 공증 인증 정보를 준비한 뒤 같은 명령으로 빌드합니다. 자세한 설정은 [Tauri macOS 서명 문서](https://v2.tauri.app/distribute/sign/macos/)를 따릅니다.
