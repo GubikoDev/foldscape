@@ -26,9 +26,9 @@ CI=true APPLE_SIGNING_IDENTITY=- npm run bundle:mac
 3. 무결성을 확인하고 체크섬을 기록합니다.
 
 ```bash
-APP="src-tauri/target/release/bundle/macos/Directory UI Viewer.app"
+APP="src-tauri/target/release/bundle/macos/Foldscape.app"
 VERSION=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
-DMG="src-tauri/target/release/bundle/dmg/Directory UI Viewer_${VERSION}_aarch64.dmg"
+DMG="src-tauri/target/release/bundle/dmg/Foldscape_${VERSION}_aarch64.dmg"
 
 codesign --verify --deep --strict --verbose=2 "$APP"
 hdiutil verify "$DMG"

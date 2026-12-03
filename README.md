@@ -1,6 +1,6 @@
-# Directory UI Viewer
+# Foldscape
 
-Mac에서 폴더 구조를 **조직도와 마인드맵**으로 펼쳐 보는 읽기 전용 앱입니다. 처음 받은 프로젝트 폴더에서 어떤 자료가 어디에 있고 어느 폴더가 공간을 많이 쓰는지 한 화면에서 살펴볼 수 있습니다.
+**폴더의 풍경을 한눈에.** Mac에서 폴더 구조를 **조직도와 마인드맵**으로 펼쳐 보는 읽기 전용 앱입니다. 처음 받은 프로젝트 폴더에서 어떤 자료가 어디에 있고 어느 폴더가 공간을 많이 쓰는지 한 화면에서 살펴볼 수 있습니다.
 
 ![예제 전시 폴더의 조직도. 인쇄물 폴더 옆에 포스터, 도록, 안내 카드의 크기가 표시되어 있습니다.](docs/images/organization.png)
 
@@ -17,8 +17,8 @@ Mac에서 폴더 구조를 **조직도와 마인드맵**으로 펼쳐 보는 읽
 
 ## 설치
 
-1. [Releases](../../releases)에서 `Directory UI Viewer_x.y.z_aarch64.dmg`를 내려받습니다.
-2. DMG를 열고 **Directory UI Viewer**를 **응용 프로그램** 폴더로 끌어 놓습니다.
+1. [Releases](../../releases)에서 `Foldscape_x.y.z_aarch64.dmg`를 내려받습니다.
+2. DMG를 열고 **Foldscape**를 **응용 프로그램** 폴더로 끌어 놓습니다.
 3. 처음 실행할 때 아래 **"확인되지 않은 개발자" 경고**가 나오면 그 절차를 따라 주세요.
 
 ### 처음 실행할 때 경고가 나오는 이유
@@ -55,8 +55,8 @@ macOS 14에서는 Finder에서 앱을 **Control-클릭 → 열기**로 열 수�
 Apple Silicon Mac에서 Node.js 24.21.0, npm 11.19.0, Rust, [Tauri의 macOS 개발 도구](https://v2.tauri.app/start/prerequisites/)를 준비합니다.
 
 ```bash
-git clone https://github.com/GubikoDev/directory-ui-viewer.git
-cd directory-ui-viewer
+git clone https://github.com/GubikoDev/foldscape.git
+cd foldscape
 npm ci
 npm run tauri dev
 ```
@@ -71,4 +71,4 @@ npm run tauri dev
 
 ## 라이선스
 
-Directory UI Viewer는 [MIT License](LICENSE)로 배포합니다. 함께 포함된 오픈소스 패키지에는 각 패키지의 라이선스가 적용됩니다. [macOS 의존성 고지](licenses/MACOS-NOTICES.txt)
+Foldscape는 [MIT License](LICENSE)로 배포합니다. 함께 포함된 오픈소스 패키지에는 각 패키지의 라이선스가 적용됩니다. [macOS 의존성 고지](licenses/MACOS-NOTICES.txt)
