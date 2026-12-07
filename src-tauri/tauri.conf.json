@@ -28,6 +28,9 @@
   "bundle": {
     "active": false,
     "targets": ["dmg", "appimage"],
+    "macOS": {
+      "signingIdentity": "-"
+    },
     "resources": {
       "../LICENSE": "licenses/Foldscape-MIT.txt",
       "../licenses/THIRD-PARTY-NOTICES.txt": "licenses/THIRD-PARTY-NOTICES.txt",
